@@ -1,0 +1,16 @@
+services:
+  nginx:
+    image: nginx
+    container_name: my-nginx
+    ports: 
+      - 8000:80
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+
+  server:
+    build: ./server
+    container_name: my-server
+    env_file: 
+      - ./server/.env
+    ports: 
+      - 5000:5000
