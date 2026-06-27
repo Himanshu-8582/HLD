@@ -7,10 +7,32 @@ services:
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf
 
-  server:
+  server1:
     build: ./server
-    container_name: my-server
+    container_name: my-server1
     env_file: 
       - ./server/.env
+    environment:
+      - SERVER_NAME="first server"
     ports: 
-      - 5000:5000
+      - 5001:5000
+
+  server2:
+    build: ./server
+    container_name: my-server2
+    env_file: 
+      - ./server/.env
+    environment:
+      - SERVER_NAME="second server"
+    ports: 
+      - 5002:5000
+
+  server3:
+    build: ./server
+    container_name: my-server3
+    env_file: 
+      - ./server/.env
+    environment:
+      - SERVER_NAME="third server"
+    ports: 
+      - 5003:5000
