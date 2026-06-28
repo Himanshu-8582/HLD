@@ -11,8 +11,9 @@ app.get('/', (req, res) => {
 
 const start = () => {
     app.listen(process.env.PORT, () => {
-        console.log(`server name ${process.env.NAME}`);
-        console.log(`Auth service is running on port ${process.env.PORT}`);
+        console.log(
+          `${process.env.NAME} is running on port ${process.env.PORT}`,
+        );
     });
 }
 
